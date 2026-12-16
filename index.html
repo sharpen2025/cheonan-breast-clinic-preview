@@ -126,6 +126,18 @@ html.cap .doc-photo{position:relative!important;top:auto!important}
 .hero-sum p b{color:var(--ink);font-weight:600}
 .hero-cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
 .hero .note{top:auto;bottom:40px;right:40px}
+/* 히어로 원장 사진 (v4) */
+.hero-doc{position:absolute;right:30px;bottom:0;height:90%;aspect-ratio:628/1027;margin:0;z-index:0;pointer-events:none}
+.hero-doc::before{content:"";position:absolute;left:50%;top:2%;width:128%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.96) 0,rgba(255,255,255,.78) 26%,rgba(214,221,232,.55) 48%,rgba(214,221,232,0) 70%);z-index:-1}
+.hero-doc .hd-ph{position:relative;width:100%;height:100%;filter:drop-shadow(0 22px 34px rgba(43,50,66,.20)) drop-shadow(0 2px 6px rgba(43,50,66,.10))}
+.hero-doc .hd-ph img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,#000 74%,rgba(0,0,0,.6) 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 74%,rgba(0,0,0,.6) 88%,transparent 100%)}
+.hd-plate{position:absolute;left:-54px;top:53.5%;white-space:nowrap;pointer-events:auto;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.9);outline:1px solid rgba(95,107,128,.14);border-radius:16px;padding:14px 18px 15px;box-shadow:0 12px 32px rgba(43,50,66,.12)}
+.hd-plate strong{display:block;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;line-height:1.35}
+.hd-plate strong em{font-style:normal;font-size:14px;font-weight:600;color:var(--accent);margin-left:4px}
+.hd-plate .t{display:block;font-size:13.5px;color:var(--char);line-height:1.5;margin-top:4px;letter-spacing:-0.02em}
+.hd-plate .chips{display:flex;gap:5px;margin-top:10px}
+.hd-plate .chips span{font-size:11.5px;font-weight:600;color:var(--accent-d);background:rgba(236,239,244,.9);border-radius:99px;padding:2px 9px;line-height:1.6;white-space:nowrap}
+.hero .note{width:262px;bottom:20px}
 .scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:1;font-size:12px;letter-spacing:.18em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
 .scroll-cue i{width:1px;height:34px;background:linear-gradient(180deg,var(--slate),transparent)}
 
@@ -382,7 +394,13 @@ html.cap .doc-photo{position:relative!important;top:auto!important}
   .hd-r{margin-left:auto}
 }
 @media (max-width:1100px){
-  .hero .state{font-size:60px}
+  .hero .state{font-size:56px}
+  .hero-copy{max-width:500px}
+  .hero .state2{font-size:19px}
+  .hero-sum{max-width:500px}
+  .hero-doc{height:80%;right:-4px}
+  .hd-plate{left:-36px;top:49%;padding:12px 15px}
+  .hd-plate .chips{display:none}
   .num .big{font-size:72px}
   .slide h3{font-size:36px}
   .slide .txt{padding:56px 32px 150px 48px}
@@ -431,6 +449,14 @@ html.cap .doc-photo{position:relative!important;top:auto!important}
   .hero-cta{margin-top:26px}
   .hero-cta .btn{flex:1;padding:0 14px;height:52px}
   .hero .note{position:relative;bottom:auto;right:auto;margin:0 20px 32px}
+  .hero-doc{position:relative;right:auto;bottom:auto;height:auto;width:74%;max-width:300px;margin:30px auto 0}
+  .hero-doc::before{width:118%;top:0}
+  .hero-doc .hd-ph{height:auto}
+  .hero-doc .hd-ph img{height:auto;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 100%);mask-image:linear-gradient(180deg,#000 66%,transparent 100%)}
+  .hd-plate{position:relative;left:auto;top:auto;margin:-64px auto 0;white-space:normal;width:calc(100% + 40px);transform:translateX(-20px);padding:12px 14px;text-align:center}
+  .hd-plate strong{font-size:17px}
+  .hd-plate .t{font-size:12.5px}
+  .hd-plate .chips{display:flex;justify-content:center;flex-wrap:wrap}
   .scroll-cue{display:none}
 
   .nums{grid-template-columns:1fr;gap:28px}
@@ -589,13 +615,17 @@ html.cap .doc-photo{position:relative!important;top:auto!important}
         <h1>천안 유방외과, 삼성유바디외과는</h1>
         <p>외과 전문의가 <b>유방 초음파·맘모톰</b>부터 <b>가슴성형·여유증·갑상선</b>까지 진료합니다. 수술 전 정밀 검진부터 수술 후 초음파 점검까지, 처음 만난 의사가 같은 가슴을 계속 봅니다.</p>
       </div>
+      <figure class="hero-doc rv" aria-label="김상훈 대표원장">
+        <div class="hd-ph"><img src="assets/doctor_cutout.png" alt="팔짱을 낀 김상훈 대표원장" width="628" height="1027"></div>
+        <figcaption class="hd-plate"><strong>김상훈 <em>대표원장</em></strong><span class="t">외과 전문의 · 전 서울성모병원 유방외과 전임의</span><span class="chips"><span>국제 학술지 논문 4편</span><span>전 원진·바노바기성형외과 원장</span></span></figcaption>
+      </figure>
       <div class="hero-cta rv">
         <a class="btn btn-p" href="#consult">유방 상태 먼저 확인하기</a>
         <a class="btn btn-o" href="tel:0414150809">전화 041-415-0809</a>
       </div>
     </div>
   </div>
-  <div class="note"><b>① 히어로 선언문</b>참고: eyereum 선언문('근거가 필요합니다') → H1 '○○안과는' → 요약 순서를 그대로 번안. 유바디는 '진단이 먼저' 선언 + SEO H1 '천안 유방외과, 삼성유바디외과는'. 최상급·비교·보장 표현 없이 '무엇을 먼저 하는 병원인지'만 말함.</div>
+  <div class="note"><b>① 히어로 선언문</b>참고: eyereum 선언문('근거가 필요합니다') → H1 '○○안과는' → 요약 순서를 그대로 번안. 유바디는 '진단이 먼저' 선언 + SEO H1 '천안 유방외과, 삼성유바디외과는'. 최상급·비교·보장 표현 없이 '무엇을 먼저 하는 병원인지'만 말함. 오른쪽에 대표원장 누끼 사진 + 이름 플레이트로 '누가 진료하는지'를 첫 화면에 보여줌. 원진·바노바기 경력 칩은 증빙 서류 확인 후 게재.</div>
   <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
 </section>
 
@@ -1109,5 +1139,275 @@ document.addEventListener('click',function(e){
   cnts.forEach(function(c){io2.observe(c);});
 })();
 </script>
+<!-- ===== 편집 모드 (index.html · 가슴성형.html 공통 블록, 그대로 복붙 가능) ===== -->
+<style id="ek-style">
+.ek-toggle{position:fixed;right:24px;bottom:24px;z-index:91;display:flex;align-items:center;gap:7px;background:#fff;color:#485366;border:1px solid #c8ccd4;border-radius:99px;padding:10px 16px;font-family:inherit;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.12);white-space:nowrap}
+.ek-toggle svg{width:15px;height:15px;flex:none}
+.ek-toggle:hover{border-color:#939eb0}
+body.ek-on .ek-toggle{background:#5f6b80;border-color:#5f6b80;color:#fff}
+.ek-bar{position:fixed;left:0;right:0;top:0;z-index:200;height:48px;display:none;align-items:center;gap:8px;padding:0 16px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #d9dce0;box-shadow:0 4px 18px rgba(43,50,66,.08);font-size:13.5px;color:#2b2828;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.ek-bar::-webkit-scrollbar{display:none}
+body.ek-on .ek-bar{display:flex}
+body.ek-on{padding-top:48px}
+body.ek-on .hd{top:48px}
+.ek-bar .ek-msg{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-0.02em;flex:none;margin-right:auto}
+.ek-bar .ek-msg i{width:8px;height:8px;border-radius:50%;background:#5f6b80;display:block;flex:none;box-shadow:0 0 0 4px #eceff4}
+.ek-bar .ek-msg span{color:#857e7e;font-weight:500}
+.ek-bar .ek-msg b{color:#5f6b80}
+.ek-bar button{flex:none;height:32px;padding:0 14px;border-radius:99px;border:1px solid #c8ccd4;background:#fff;color:#2b2828;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ek-bar button:hover{border-color:#939eb0}
+.ek-bar button.ek-p{background:#5f6b80;border-color:#5f6b80;color:#fff}
+.ek-bar button.ek-p:hover{background:#485366}
+.ek-bar button.ek-x{color:#857e7e}
+body.ek-on [data-ek][contenteditable]{cursor:text;outline:1px dashed transparent;outline-offset:2px;transition:outline-color .12s,background-color .12s}
+body.ek-on [data-ek][contenteditable]:hover{outline-color:#939eb0}
+body.ek-on [data-ek][contenteditable]:focus{outline:1.5px solid #5f6b80}
+body.ek-on [data-ek].ek-tbg:focus{background-color:rgba(147,158,176,.16)}
+body.ek-on [data-ek].ek-changed{outline:1.5px solid #f0c330;background-image:radial-gradient(circle at calc(100% - 4px) 4px,#e0a800 0,#e0a800 3px,transparent 3.6px)}
+body.ek-on [data-ek].ek-changed.ek-tbg{background-color:rgba(255,222,89,.36)}
+body.ek-on [data-ek].ek-changed:hover{outline-color:#d9a900}
+body.ek-on [data-ek].ek-changed:focus{outline:1.5px solid #5f6b80}
+body.ek-on .rv{opacity:1!important;transform:none!important}
+.ek-modal{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(43,40,40,.42)}
+.ek-modal .ek-box{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:24px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.22);font-size:15px;line-height:1.65;color:#4f4a4a}
+.ek-modal.ek-wide .ek-box{max-width:640px}
+.ek-modal h4{font-size:18px;font-weight:700;color:#2b2828;letter-spacing:-0.03em;margin:0 0 6px}
+.ek-modal p{margin:0}
+.ek-modal textarea{width:100%;height:280px;margin-top:12px;border:1px solid #d9dce0;border-radius:12px;padding:12px;font:13px/1.6 ui-monospace,Menlo,monospace;color:#2b2828;resize:vertical}
+.ek-modal .ek-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.ek-modal .ek-btns button{height:40px;padding:0 18px;border-radius:99px;border:1px solid #c8ccd4;background:#fff;font-family:inherit;font-size:14px;font-weight:600;color:#2b2828;cursor:pointer}
+.ek-modal .ek-btns button.ek-p{background:#5f6b80;border-color:#5f6b80;color:#fff}
+.ek-toast{position:fixed;left:50%;top:64px;z-index:220;transform:translate(-50%,-8px);opacity:0;pointer-events:none;background:rgba(43,40,40,.94);color:#fff;font-size:14px;font-weight:600;padding:11px 20px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:opacity .25s,transform .25s;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.ek-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){
+  .ek-toggle{bottom:76px;padding:8px 12px;font-size:12px}
+  .ek-bar{height:44px;padding:0 10px;gap:6px;font-size:12.5px}
+  body.ek-on{padding-top:44px}
+  body.ek-on .hd{top:44px}
+  .ek-bar .ek-msg .ek-long{display:none}
+  .ek-bar button{height:30px;padding:0 11px;font-size:12px}
+  .ek-toast{top:56px;font-size:13px}
+}
+</style>
+<script id="ek-script">
+(function(){
+  var FILE=decodeURIComponent((location.pathname.split('/').pop()||'index.html'))||'index.html';
+  var BASE=FILE.replace(/\.html?$/i,'');
+  var LS='ubody-edit:'+FILE;
+  var SEL='h1,h2,h3,h4,h5,h6,p,li,span,b,strong,em,small,a,button,td,th,dt,dd,figcaption,label,summary,blockquote,cite,div';
+  var SKIP='.note,.chk,[data-ek-ui],script,style,noscript,template,svg,textarea,input,select,.notes-toggle,#toast,.toast,[aria-hidden="true"]';
+  var INLINE_ONLY={A:1,BUTTON:1,SUMMARY:1,LABEL:1};
+  var orig={},origTo={},els={},saved={},on=false,timer;
+  var fmt=function(v){return Math.round(v).toLocaleString('ko-KR');};
+
+  function load(){try{return JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){return {};}}
+  function store(){try{if(Object.keys(saved).length)localStorage.setItem(LS,JSON.stringify(saved));else localStorage.removeItem(LS);}catch(e){}}
+  function hasText(el){for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.trim())return true;}return false;}
+  function pathOf(el,body){
+    var parts=[];
+    while(el&&el!==body){
+      var t=el.tagName.toLowerCase(),i=1,s=el.previousElementSibling;
+      while(s){if(s.tagName===el.tagName)i++;s=s.previousElementSibling;}
+      parts.unshift(t+i);el=el.parentElement;
+    }
+    return BASE+':'+parts.join('/');
+  }
+  /* 문서(라이브 또는 원본 파싱본)에서 편집 대상 고르기 + 키 부여 */
+  function collect(doc){
+    var out=[],picked=[];
+    [].forEach.call(doc.body.querySelectorAll(SEL),function(el){
+      if(el.closest(SKIP))return;
+      if(!hasText(el))return;
+      for(var k=0;k<picked.length;k++){if(picked[k].contains(el))return;}
+      picked.push(el);
+      el.setAttribute('data-ek',pathOf(el,doc.body));
+      out.push(el);
+    });
+    return out;
+  }
+  function setHTML(el,html){
+    el.innerHTML=html;
+    if(el.classList.contains('cnt')){
+      var n=parseFloat(el.textContent.replace(/[^\d.]/g,''));
+      if(!isNaN(n))el.setAttribute('data-to',String(n));
+      el.setAttribute('data-done','1');
+    }
+  }
+  function mark(el){el.classList.toggle('ek-changed',Object.prototype.hasOwnProperty.call(saved,el.getAttribute('data-ek')));}
+  function count(){var c=document.getElementById('ek-count');if(c)c.textContent=Object.keys(saved).length;}
+
+  /* 초기화: 키 부여, 원문 기억, 저장된 수정 적용 */
+  collect(document).forEach(function(el){
+    var k=el.getAttribute('data-ek');els[k]=el;
+    if(el.classList.contains('cnt')&&el.dataset.to){orig[k]=fmt(+el.dataset.to);origTo[k]=el.dataset.to;}
+    else orig[k]=el.innerHTML;
+  });
+  saved=load();
+  Object.keys(saved).forEach(function(k){if(els[k])setHTML(els[k],saved[k]);});
+
+  /* UI */
+  function ui(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;e.setAttribute('data-ek-ui','');return e;}
+  var btn=ui('button','ek-toggle','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span>편집 모드</span>');
+  btn.type='button';btn.setAttribute('aria-pressed','false');
+  var bar=ui('div','ek-bar','<div class="ek-msg"><i></i>편집 모드<span class="ek-long">· 글자를 클릭해 바로 고치세요</span><span>· 변경 <b id="ek-count">0</b>건</span></div>'+
+    '<button type="button" class="ek-p" data-a="save">저장</button><button type="button" data-a="copy">수정 내역 복사</button><button type="button" data-a="download">HTML 내려받기</button><button type="button" data-a="reset">되돌리기</button><button type="button" class="ek-x" data-a="exit">편집 종료</button>');
+  var toast=ui('div','ek-toast');toast.setAttribute('role','status');
+  document.body.appendChild(bar);document.body.appendChild(btn);document.body.appendChild(toast);
+  var tt;function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},2600);}
+
+  /* 버튼 위치: '구성 설명' 토글 왼쪽 옆 */
+  function place(){
+    var t=document.querySelector('.notes-toggle');
+    if(!t||!t.offsetWidth){btn.style.right='';btn.style.bottom='';return;}
+    var cs=getComputedStyle(t);
+    btn.style.right=(parseFloat(cs.right)+t.offsetWidth+8)+'px';
+    btn.style.bottom=cs.bottom;btn.style.height=t.offsetHeight+'px';
+  }
+  place();window.addEventListener('resize',place);
+  var nt=document.querySelector('.notes-toggle');if(nt)nt.addEventListener('click',function(){setTimeout(place,0);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+
+  /* 편집 켜기/끄기 */
+  function enter(){
+    if(on)return;on=true;document.body.classList.add('ek-on');
+    btn.querySelector('span').textContent='편집 중';btn.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in');});
+    document.querySelectorAll('.cnt').forEach(function(c){
+      var k=c.getAttribute('data-ek');
+      if(!(k&&saved[k])&&c.dataset.to)c.textContent=fmt(+c.dataset.to);
+      c.setAttribute('data-done','1');
+    });
+    if(window.__slider&&window.__slider.stop)window.__slider.stop();
+    Object.keys(els).forEach(function(k){var el=els[k];var bg=getComputedStyle(el).backgroundColor;el.classList.toggle('ek-tbg',bg==='transparent'||/rgba\(.*,\s*0\)$/.test(bg));el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');mark(el);});
+    count();
+  }
+  function exit(){
+    if(!on)return;on=false;
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    Object.keys(els).forEach(function(k){els[k].removeAttribute('contenteditable');els[k].removeAttribute('spellcheck');});
+    document.body.classList.remove('ek-on');
+    btn.querySelector('span').textContent='편집 모드';btn.setAttribute('aria-pressed','false');
+    var sl=document.getElementById('slider');if(sl&&window.__slider)sl.dispatchEvent(new MouseEvent('mouseleave'));
+  }
+  btn.addEventListener('click',function(){on?exit():enter();});
+
+  /* 편집 중: 링크·버튼 동작 막기, 슬라이더 재생 막기 */
+  window.addEventListener('click',function(e){
+    if(!on)return;var t=e.target;
+    if(t.closest&&(t.closest('[data-ek-ui]')||t.closest('.notes-toggle')))return;
+    e.preventDefault();e.stopPropagation();
+  },true);
+  ['mouseenter','mouseleave','touchend'].forEach(function(type){
+    window.addEventListener(type,function(e){if(on&&e.target&&e.target.id==='slider')e.stopPropagation();},true);
+  });
+  function editable(t){var el=t&&t.closest?t.closest('[data-ek][contenteditable]'):null;return on?el:null;}
+  document.addEventListener('keydown',function(e){
+    var el=editable(e.target);if(!el)return;
+    if(e.key==='Escape'){el.blur();return;}
+    if(e.key==='Enter'){e.preventDefault();if(!INLINE_ONLY[el.tagName])document.execCommand('insertLineBreak');return;}
+    if(e.key===' '&&INLINE_ONLY[el.tagName]){e.preventDefault();document.execCommand('insertText',false,' ');}
+  },true);
+  document.addEventListener('paste',function(e){
+    var el=editable(e.target);if(!el)return;e.preventDefault();
+    var txt=(e.clipboardData||window.clipboardData).getData('text/plain')||'';
+    var lines=txt.replace(/\r/g,'').split('\n');
+    if(INLINE_ONLY[el.tagName])lines=[lines.join(' ')];
+    lines.forEach(function(l,i){if(i)document.execCommand('insertLineBreak');if(l)document.execCommand('insertText',false,l);});
+  },true);
+  document.addEventListener('drop',function(e){if(editable(e.target))e.preventDefault();},true);
+  document.addEventListener('input',function(e){
+    var el=editable(e.target);if(!el)return;
+    var k=el.getAttribute('data-ek'),h=el.innerHTML;
+    if(h===orig[k])delete saved[k];else saved[k]=h;
+    mark(el);count();clearTimeout(timer);timer=setTimeout(store,250);
+  },true);
+
+  /* 수정 내역 텍스트 */
+  function txt(html){var d=document.createElement('div');d.innerHTML=html.replace(/<br\s*\/?>/gi,' ↵ ');d.querySelectorAll('.chk,.note').forEach(function(n){n.remove();});return d.textContent.replace(/\s+/g,' ').trim();}
+  function sectionOf(el){
+    var s=el.closest('section,header,footer,nav,aside,.hd,.ft,.mbar');
+    if(!s)return '본문';
+    if(s.matches('header,.hd'))return '헤더';
+    if(s.matches('footer,.ft'))return '푸터';
+    if(s.matches('.mbar'))return '모바일 하단 바';
+    var h=s.querySelector('h1,h2,h3,.state');
+    if(h){var hk=h.getAttribute('data-ek');var t=hk&&orig[hk]!=null?txt(orig[hk]):txt(h.innerHTML);if(t)return t.length>40?t.slice(0,40)+'…':t;}
+    return s.id?('#'+s.id):'섹션';
+  }
+  function list(){
+    var page=(document.title.split('|')[0]||'').trim();var ks=Object.keys(saved);
+    var lines=['[수정 내역] '+FILE+(page?' ('+page+')':'')+' · '+ks.length+'건',''];
+    ks.sort(function(a,b){var ea=els[a],eb=els[b];if(!ea||!eb)return 0;return ea.compareDocumentPosition(eb)&4?-1:1;});
+    ks.forEach(function(k,i){
+      var el=els[k];if(!el)return;
+      lines.push((i+1)+') '+FILE+' / '+sectionOf(el)+' / "'+txt(orig[k])+'" → "'+txt(saved[k])+'"');
+    });
+    if(!ks.length)lines.push('(변경 없음)');
+    return lines.join('\n');
+  }
+  /* 깨끗한 HTML */
+  function clean(){
+    return fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(src){
+      var d=new DOMParser().parseFromString(src,'text/html');
+      var m={};collect(d).forEach(function(el){m[el.getAttribute('data-ek')]=el;});
+      Object.keys(saved).forEach(function(k){if(m[k])setHTML(m[k],saved[k]);});
+      d.querySelectorAll('[data-ek]').forEach(function(el){el.removeAttribute('data-ek');});
+      d.querySelectorAll('[data-done]').forEach(function(el){el.removeAttribute('data-done');});
+      var dt=src.match(/^\s*<!doctype[^>]*>/i);
+      return (dt?dt[0].trim():'<!DOCTYPE html>')+'\n'+d.documentElement.outerHTML+'\n';
+    }).catch(function(){
+      var r=document.documentElement.cloneNode(true);
+      r.querySelectorAll('[data-ek-ui],.ek-modal').forEach(function(n){n.remove();});
+      r.querySelectorAll('[data-ek]').forEach(function(n){n.removeAttribute('data-ek');n.removeAttribute('contenteditable');n.removeAttribute('spellcheck');n.classList.remove('ek-changed','ek-tbg');if(!n.className)n.removeAttribute('class');});
+      r.classList.remove('js','cap');var b=r.querySelector('body');if(b)b.classList.remove('ek-on');
+      return '<!DOCTYPE html>\n'+r.outerHTML+'\n';
+    });
+  }
+  function modal(title,body,btns,wide){
+    var m=ui('div','ek-modal'+(wide?' ek-wide':''),'<div class="ek-box" role="dialog" aria-modal="true"><h4></h4><div class="ek-body"></div><div class="ek-btns"></div></div>');
+    m.querySelector('h4').textContent=title;
+    if(typeof body==='string'){var p=document.createElement('p');p.textContent=body;m.querySelector('.ek-body').appendChild(p);}else m.querySelector('.ek-body').appendChild(body);
+    btns.forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b[0];if(b[2])x.className='ek-p';x.onclick=function(){m.remove();if(b[1])b[1]();};m.querySelector('.ek-btns').appendChild(x);});
+    m.addEventListener('click',function(e){if(e.target===m)m.remove();});
+    document.body.appendChild(m);return m;
+  }
+  function copyList(){
+    var t=list();
+    function fallback(){
+      var w=document.createElement('div');var p=document.createElement('p');p.textContent='아래 내용을 전체 선택해 복사한 뒤 전달해 주세요.';
+      var ta=document.createElement('textarea');ta.value=t;ta.readOnly=true;w.appendChild(p);w.appendChild(ta);
+      modal('수정 내역',w,[['닫기',null,true]],true);setTimeout(function(){ta.focus();ta.select();},30);
+    }
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){say('수정 내역 '+Object.keys(saved).length+'건을 복사했습니다');},fallback);}
+    else fallback();
+  }
+  function download(){
+    clean().then(function(h){
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html;charset=utf-8'}));
+      a.download=BASE+'_수정본.html';a.setAttribute('data-ek-ui','');document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);say(BASE+'_수정본.html 내려받기를 시작합니다');
+    });
+  }
+  function resetAll(){
+    Object.keys(saved).forEach(function(k){var el=els[k];if(!el)return;el.innerHTML=orig[k];if(origTo[k])el.setAttribute('data-to',origTo[k]);el.classList.remove('ek-changed');});
+    saved={};store();count();say('모든 수정을 지우고 원래 문구로 되돌렸습니다');
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-a]');if(!b)return;var a=b.getAttribute('data-a');
+    if(a==='save'){clearTimeout(timer);store();say('저장했습니다 · 변경 '+Object.keys(saved).length+'건 (이 브라우저에 보관)');}
+    else if(a==='copy')copyList();
+    else if(a==='download')download();
+    else if(a==='reset'){
+      if(!Object.keys(saved).length){say('되돌릴 수정이 없습니다');return;}
+      modal('수정을 모두 되돌릴까요?','이 페이지에서 고친 '+Object.keys(saved).length+'건이 지워지고 원래 문구로 돌아갑니다. 되돌린 뒤에는 복구할 수 없습니다.',[['취소',null],['초기화',resetAll,true]]);
+    }
+    else if(a==='exit')exit();
+  });
+  window.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.querySelector('.ek-modal');if(m)m.remove();}});
+  window.ubodyEdit={enter:enter,exit:exit,list:list,clean:clean,saved:function(){return saved;},keys:function(){return Object.keys(els);},storageKey:LS};
+  if(/^#edit$/i.test(location.hash))enter();
+})();
+</script>
+<!-- ===== /편집 모드 ===== -->
 </body>
 </html>
